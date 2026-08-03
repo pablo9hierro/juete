@@ -312,6 +312,9 @@ backend, independente do layout escolhido:
   Se 'entrega': neighborhood, address, customer_lat, customer_lng
     obrigatórios (vêm do LocationPicker)
   payment_method: 'pix' | 'cartao' | 'dinheiro'
+  (Dinheiro no checkout/PDV/baixa: UX de valor recebido + Troco com máscara
+  terminal BR em CashAmountInput — valor é validação de UI; não há coluna
+  separada de cash_received no backend neste contrato.)
   items: array de {product_id, quantity} — nunca vazio
   coupon_code / promotion_id: opcionais
 
@@ -330,6 +333,13 @@ isso é 100% do Design System escolhido.
 --------------------------------------------------------------------------------
 / (Landing)
 --------------------------------------------------------------------------------
+Navbar (vitrine):
+- logo + nome da loja alinhados à ESQUERDA no header (só na Landing);
+  nas demais páginas de cliente o brand fica centralizado.
+- SEM botão de sacola/carrinho no header e SEM FAB flutuante de carrinho;
+  a aba "Sacola" da navegação inferior (e abas desktop) vai pra /checkout;
+  o drawer da sacola ainda abre via "Ver sacola" / adicionar produto.
+
 HTML obrigatórios:
 - texto do nome da loja
 - botão de menu de conta
@@ -470,9 +480,9 @@ HTML obrigatórios:
 - em cada card: texto do número da quantidade (quando já no carrinho)
 - em cada card: botão de aumentar quantidade (quando já no carrinho)
 - em cada card: texto "Esgotado" (quando sem estoque)
-- botão flutuante de carrinho / ícone #cart-icon (abre o drawer da sacola)
-- texto do contador de itens no botão de carrinho
-- painel lateral (drawer) da sacola (abre ao clicar no ícone/FAB)
+- (removido) botão flutuante de carrinho / ícone #cart-icon no header/FAB —
+  sacola só via navegação "Sacola" → /checkout ou drawer ao adicionar/"Ver sacola"
+- painel lateral (drawer) da sacola (abre ao adicionar produto ou "Ver sacola")
 - dentro do drawer: lista de itens, controles +/- / remover, texto do total,
   botão "Finalizar compra"
 - modal de detalhe do produto (toggle que abre ao clicar no card)
@@ -687,6 +697,10 @@ HTML obrigatórios:
 - botão de forma de pagamento "Pix"
 - botão de forma de pagamento "Cartão"
 - botão de forma de pagamento "Dinheiro"
+- quando Dinheiro: campo "Quanto você pagará em dinheiro" (máscara estilo
+  terminal BR: dígitos entram pela direita em centavos, display sempre
+  00,00 → 00,05 → 00,50 → 05,00…) + rótulo "Troco: R$ X,XX"
+  (= valor informado − total; pode ser negativo até cobrir o total)
 - campo de texto de código de cupom
 - botão "Aplicar" cupom
 - lista suspensa de cupons exclusivos do cliente (condicional)
@@ -842,6 +856,10 @@ HTML obrigatórios:
 - botão de forma de pagamento "Pix"
 - botão de forma de pagamento "Cartão"
 - botão de forma de pagamento "Dinheiro"
+- quando Dinheiro: campo "Quanto você pagará em dinheiro" (máscara estilo
+  terminal BR: dígitos entram pela direita em centavos, display sempre
+  00,00 → 00,05 → 00,50 → 05,00…) + rótulo "Troco: R$ X,XX"
+  (= valor informado − total; pode ser negativo até cobrir o total)
 - campo de texto de código de cupom
 - botão "Aplicar" cupom
 - texto do cupom aplicado (quando há)
